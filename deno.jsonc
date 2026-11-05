@@ -8,7 +8,7 @@
   "nodeModulesDir": "auto",
   "exclude": ["docs/", "slides/"],
   "imports": {
-    "fast-check": "npm:fast-check@^4.5.3",
+    "fast-check": "npm:fast-check@^4.10.2",
     "vitest": "npm:vitest@^3.2.4",
     "mod": "./mod.ts",
     "messages": "./src/messages.ts",
