@@ -16,6 +16,17 @@ export default defineConfig({
   // GitHub Pages serves project sites from https://<org>.github.io/<repo>/.
   // Switch to "/" if you move to a custom domain (via a docs/public/CNAME file).
   base: "/moneta/",
+  vite: {
+    server: {
+      // In dev, the Slidev deck runs on its own server (slides/package.json
+      // "dev", started alongside by `deno task docs:dev`); forward its path so
+      // the "Talk" nav link works. In production it's a static build in
+      // dist/slides.
+      proxy: {
+        "/moneta/slides": { target: "http://localhost:3030", ws: true },
+      },
+    },
+  },
   head: [
     ["link", { rel: "icon", href: "/favicon.ico" }],
     ["meta", { property: "og:type", content: "website" }],
@@ -33,6 +44,10 @@ export default defineConfig({
     nav: [
       { text: "Docs", link: "/getting-started/quick-start" },
       { text: "API", link: "/api/money" },
+      // Slidev deck built separately from slides/ into dist/slides (see
+      // .github/workflows/docs.yml). Opened in a new tab so the VitePress
+      // router doesn't try to resolve it as a docs page.
+      { text: "Talk", link: "/slides/", target: "_blank" },
       {
         text: `v${version}`,
         items: [

@@ -1,0 +1,209 @@
+/* Quarzo Life brand tokens (see the QuarzoLife design system). */
+:root {
+  --ql-blue: #2d68c4;
+  --ql-dark-blue: #002132;
+  --ql-silver: #c0c0c0;
+  --ql-light-blue: #b3eeff;
+  --ql-white: #ffffff;
+  --ql-blue-50: #eff8fe;
+  --ql-blue-100: #deedfb;
+  --ql-blue-200: #c5e3f8;
+  --ql-blue-900: #284a80;
+  --ql-silver-100: #f0f0f0;
+  --ql-silver-700: #818181;
+
+  --slidev-theme-primary: var(--ql-blue);
+  --slidev-code-background: var(--ql-blue-50);
+  --slidev-code-radius: 8px;
+  --slidev-code-font-size: 0.82em;
+  --slidev-code-line-height: 1.6;
+}
+
+.slidev-layout {
+  font-family: "Inter", sans-serif;
+  line-height: 1.3;
+  color: var(--ql-dark-blue);
+  background: var(--ql-white);
+}
+
+.slidev-layout h1 {
+  font-weight: 600;
+  color: var(--ql-dark-blue);
+  margin-bottom: 1.2rem;
+}
+
+.slidev-layout h1 + p {
+  opacity: 0.75;
+}
+
+.slidev-layout h2,
+.slidev-layout h3 {
+  font-weight: 600;
+  color: var(--ql-blue);
+}
+
+.slidev-layout strong {
+  font-weight: 600;
+  color: var(--ql-blue);
+}
+
+.slidev-layout a {
+  color: var(--ql-blue);
+  border-bottom-color: var(--ql-blue);
+}
+
+.slidev-layout :not(pre) > code {
+  background: var(--ql-blue-100);
+  color: var(--ql-dark-blue);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.slidev-layout pre.shiki {
+  border: 1px solid var(--ql-blue-100);
+}
+.slidev-layout table {
+  border-collapse: collapse;
+}
+
+.slidev-layout th {
+  font-weight: 600;
+  color: var(--ql-white);
+  background: var(--ql-dark-blue);
+  border: none;
+  padding: 0.5rem 1rem;
+}
+
+.slidev-layout td {
+  border-bottom: 1px solid var(--ql-blue-100);
+  padding: 0.5rem 1rem;
+}
+
+.slidev-layout blockquote {
+  border-left: 4px solid var(--ql-blue);
+  background: var(--ql-blue-50);
+  color: var(--ql-dark-blue);
+  padding: 0.6rem 1rem;
+  border-radius: 0 8px 8px 0;
+}
+
+/* Dark Blue layouts: cover, section dividers and the closing slide. */
+.slidev-layout.cover,
+.slidev-layout.section,
+.slidev-layout.end,
+.slidev-layout.intro {
+  background: var(--ql-dark-blue);
+  color: var(--ql-white);
+}
+
+.slidev-layout.cover h1,
+.slidev-layout.section h1,
+.slidev-layout.end h1,
+.slidev-layout.intro h1 {
+  color: var(--ql-white);
+}
+
+.slidev-layout.cover strong,
+.slidev-layout.section strong,
+.slidev-layout.end strong,
+.slidev-layout.intro strong {
+  color: var(--ql-light-blue);
+}
+
+.slidev-layout.cover a,
+.slidev-layout.end a {
+  color: var(--ql-light-blue);
+  border-bottom-color: var(--ql-light-blue);
+}
+
+.slidev-layout.section .kicker,
+.slidev-layout.cover .kicker {
+  color: var(--ql-light-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.slidev-layout.cover .brand {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 3.5rem;
+  font-size: 0.85rem;
+  color: var(--ql-silver);
+}
+
+.slidev-layout.cover .brand b {
+  font-weight: 600;
+  color: var(--ql-white);
+}
+
+.slidev-layout.cover .brand b span {
+  color: var(--ql-light-blue);
+}
+
+/* Big number callouts. */
+.big {
+  font-size: 4rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ql-blue);
+}
+
+.slidev-layout.section .big,
+.slidev-layout.intro .big {
+  color: var(--ql-light-blue);
+}
+
+/* Result cards for good / bad outcomes. */
+.card {
+  border-radius: 10px;
+  padding: 0.9rem 1.2rem;
+  background: var(--ql-silver-100);
+  border-left: 5px solid var(--ql-silver);
+}
+
+.card.good {
+  background: var(--ql-blue-50);
+  border-left-color: var(--ql-blue);
+}
+
+.card.bad {
+  background: var(--ql-silver-100);
+  border-left-color: var(--ql-dark-blue);
+}
+
+.card .label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  color: var(--ql-silver-700);
+}
+
+.card .value {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+.card.good .value {
+  color: var(--ql-blue);
+}
+
+.muted {
+  color: var(--ql-silver-700);
+}
+
+.takeaway {
+  margin-top: 1.2rem;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  background: var(--ql-dark-blue);
+  color: var(--ql-white);
+  font-weight: 500;
+}
+
+.takeaway strong {
+  color: var(--ql-light-blue);
+}

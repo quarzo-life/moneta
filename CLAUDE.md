@@ -24,6 +24,13 @@ The runtime is Deno. Tasks are defined in `deno.jsonc`:
   ruleset).
 - `deno check mod.ts` — type-check the public entrypoint.
 
+The internal dev talk is a Slidev deck in `slides/slides.md` (Quarzo Life colors
+in `slides/styles/index.css`). `deno task slides:dev` previews it;
+`deno task slides:build` writes it into `docs/.vitepress/dist/slides`, which the
+docs workflow deploys at `/moneta/slides/` (run it _after_ `docs:build`, which
+empties `dist/`). Every number on the slides was checked by running the code —
+re-run any snippet you change.
+
 Publishing to JSR happens automatically via `.github/workflows/publish.yml` on
 push to `main` (`npx jsr publish`). Bump `version` in `deno.jsonc` before
 merging a release.

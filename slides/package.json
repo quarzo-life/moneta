@@ -1,0 +1,17 @@
+{
+  "name": "@quarzo-life/moneta-slides",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.10.0",
+  "scripts": {
+    "dev": "slidev --port 3030 --base /moneta/slides/",
+    "build": "slidev build --base /moneta/slides/ --out ../docs/.vitepress/dist/slides",
+    "export": "slidev export"
+  },
+  "devDependencies": {
+    "@slidev/cli": "53.0.0",
+    "@slidev/theme-default": "0.25.0",
+    "markdown-it": "^14.3.3"
+  }
+}

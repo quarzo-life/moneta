@@ -6,7 +6,7 @@
   "exports": "./mod.ts",
   "lock": true,
   "nodeModulesDir": "auto",
-  "exclude": ["docs/"],
+  "exclude": ["docs/", "slides/"],
   "imports": {
     "fast-check": "npm:fast-check@^4.5.3",
     "vitest": "npm:vitest@^3.2.4",
@@ -24,9 +24,11 @@
   "tasks": {
     "start": "deno run example.ts",
     "bench": "deno bench --allow-env",
-    "docs:dev": "npm --prefix docs run dev",
+    "docs:dev": "npm --prefix slides run dev & npm --prefix docs run dev",
     "docs:build": "npm --prefix docs run build",
     "docs:preview": "npm --prefix docs run preview",
+    "slides:dev": "npm --prefix slides run dev",
+    "slides:build": "npm --prefix slides run build",
     "test": "deno run -A npm:vitest run"
   },
   "lint": {
