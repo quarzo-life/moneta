@@ -8,8 +8,8 @@
   "nodeModulesDir": "auto",
   "exclude": ["docs/", "slides/"],
   "imports": {
-    "fast-check": "npm:fast-check@^4.10.2",
-    "vitest": "npm:vitest@^3.2.4",
+    "fast-check": "npm:fast-check@^5.0.1",
+    "vitest": "npm:vitest@^5.1.2",
     "mod": "./mod.ts",
     "messages": "./src/messages.ts",
     "api/": "./src/api/",
@@ -19,7 +19,7 @@
     "fxRate/": "./src/fxRate/",
     "types/": "./src/types/",
     "helpers/": "./src/helpers/",
-    "currencies/": "./src/currencies/",
+    "currencies/": "./src/currencies/"
   },
   "tasks": {
     "start": "deno run example.ts",
@@ -29,14 +29,14 @@
     "docs:preview": "npm --prefix docs run preview",
     "slides:dev": "npm --prefix slides run dev",
     "slides:build": "npm --prefix slides run build",
-    "test": "deno run -A npm:vitest run",
+    "test": "deno run -A npm:vitest run"
   },
   "lint": {
     "rules": {
-      "tags": ["recommended"],
-    },
+      "tags": ["recommended"]
+    }
   },
   "fmt": {
-    "exclude": ["assets/logo.svg"],
-  },
+    "exclude": ["assets/logo.svg"]
+  }
 }

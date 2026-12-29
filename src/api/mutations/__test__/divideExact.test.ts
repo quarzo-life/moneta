@@ -111,8 +111,8 @@ describe("divideExact: properties", () => {
       (negative ? -1n : 1n) * 2n ** BigInt(a) * 5n ** BigInt(b)
     );
 
-  test("multiplying the quotient back gives the dividend", () => {
-    fc.assert(
+  test("multiplying the quotient back gives the dividend", async () => {
+    await fc.assert(
       fc.property(fc.bigInt(), terminatingDivisor, (amount, divisor) => {
         const m = money({ amount, currency: EUR });
         const back = multiply(divideExact(m, divisor), Number(divisor));
@@ -122,8 +122,8 @@ describe("divideExact: properties", () => {
     );
   });
 
-  test("agrees with dangerDivide at the same scale, whatever the rounding", () => {
-    fc.assert(
+  test("agrees with dangerDivide at the same scale, whatever the rounding", async () => {
+    await fc.assert(
       fc.property(fc.bigInt(), terminatingDivisor, (amount, divisor) => {
         const m = money({ amount, currency: EUR });
         const exact = divideExact(m, divisor);
@@ -138,8 +138,8 @@ describe("divideExact: properties", () => {
     );
   });
 
-  test("throws exactly when dangerDivide would have to round at any scale", () => {
-    fc.assert(
+  test("throws exactly when dangerDivide would have to round at any scale", async () => {
+    await fc.assert(
       fc.property(
         fc.bigInt({ min: -10000n, max: 10000n }),
         fc.bigInt({ min: 1n, max: 1000n }),

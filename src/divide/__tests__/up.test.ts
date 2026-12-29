@@ -23,16 +23,16 @@ describe("up - decimal factors", () => {
     expect(up(-15n, 10n)).toEqual(-1n);
   });
 
-  test("rounds up with any positive float quotient", () => {
-    fc.assert(
+  test("rounds up with any positive float quotient", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 1, max: 9 }), (a) => {
         expect(up(BigInt(a), 10n)).toEqual(1n);
       }),
     );
   });
 
-  test("rounds up with any negative float quotient", () => {
-    fc.assert(
+  test("rounds up with any negative float quotient", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: -9, max: -1 }), (a) => {
         expect(up(BigInt(a), 10n)).toEqual(0n);
       }),
@@ -61,16 +61,16 @@ describe("up - non-decimal factors", () => {
     expect(up(-3n, 2n)).toEqual(-1n);
   });
 
-  test("rounds up with any positive float quotient", () => {
-    fc.assert(
+  test("rounds up with any positive float quotient", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 1, max: 4 }), (a) => {
         expect(up(BigInt(a), 5n)).toEqual(1n);
       }),
     );
   });
 
-  test("rounds up with any negative float quotient", () => {
-    fc.assert(
+  test("rounds up with any negative float quotient", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: -4, max: -1 }), (a) => {
         expect(up(BigInt(a), 5n)).toEqual(-0n);
       }),

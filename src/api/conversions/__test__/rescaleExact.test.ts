@@ -95,8 +95,8 @@ describe("rescaleExact: explicit scale", () => {
     ).toThrow("[Money] Rescaling would discard non-zero digits.");
   });
 
-  test("round-trips: scaling up then back down is the identity", () => {
-    fc.assert(
+  test("round-trips: scaling up then back down is the identity", async () => {
+    await fc.assert(
       fc.property(
         fc.bigInt(),
         fc.integer({ min: 0, max: 10 }),

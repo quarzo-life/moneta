@@ -29,16 +29,16 @@ describe("decimal factors", () => {
     },
   );
 
-  test("rounds up with any positive float quotient above half", () => {
-    fc.assert(
+  test("rounds up with any positive float quotient above half", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 6, max: 9 }), (a) => {
         expect(halfAwayFromZero(BigInt(a), 10n)).toEqual(1n);
       }),
     );
   });
 
-  test("rounds down with any negative quotient above half", () => {
-    fc.assert(
+  test("rounds down with any negative quotient above half", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: -9, max: -6 }), (a) => {
         expect(halfAwayFromZero(BigInt(a), 10n)).toEqual(-1n);
       }),
@@ -47,8 +47,8 @@ describe("decimal factors", () => {
 
   test(
     "rounds down with any positive float quotient below half",
-    () => {
-      fc.assert(
+    async () => {
+      await fc.assert(
         fc.property(fc.integer({ min: 1, max: 4 }), (a) => {
           expect(halfAwayFromZero(BigInt(a), 10n)).toEqual(0n);
         }),
@@ -56,8 +56,8 @@ describe("decimal factors", () => {
     },
   );
 
-  test("rounds up with any negative quotient below half", () => {
-    fc.assert(
+  test("rounds up with any negative quotient below half", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: -4, max: -1 }), (a) => {
         expect(halfAwayFromZero(BigInt(a), 10n)).toEqual(-0n);
       }),
@@ -92,16 +92,16 @@ describe("non-decimal factors", () => {
     },
   );
 
-  test("rounds up with any positive float quotient above half", () => {
-    fc.assert(
+  test("rounds up with any positive float quotient above half", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 3, max: 4 }), (a) => {
         expect(halfAwayFromZero(BigInt(a), 5n)).toEqual(1n);
       }),
     );
   });
 
-  test("rounds down with any negative quotient above half", () => {
-    fc.assert(
+  test("rounds down with any negative quotient above half", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: -4, max: -3 }), (a) => {
         expect(halfAwayFromZero(BigInt(a), 5n)).toEqual(-1n);
       }),
@@ -110,8 +110,8 @@ describe("non-decimal factors", () => {
 
   test(
     "rounds down with any positive float quotient below half",
-    () => {
-      fc.assert(
+    async () => {
+      await fc.assert(
         fc.property(fc.integer({ min: 1, max: 2 }), (a) => {
           expect(halfAwayFromZero(BigInt(a), 5n)).toEqual(0n);
         }),
@@ -119,8 +119,8 @@ describe("non-decimal factors", () => {
     },
   );
 
-  test("rounds up with any negative quotient below half", () => {
-    fc.assert(
+  test("rounds up with any negative quotient below half", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: -2, max: -1 }), (a) => {
         expect(halfAwayFromZero(BigInt(a), 5n)).toEqual(-0n);
       }),

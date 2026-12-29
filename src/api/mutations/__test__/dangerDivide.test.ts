@@ -212,8 +212,8 @@ const strategies: Array<
 
 test.each(strategies)(
   "dangerDivide - %s matches the reference rounding for any signs",
-  (_name, op, expected) => {
-    fc.assert(
+  async (_name, op, expected) => {
+    await fc.assert(
       fc.property(
         fc.bigInt({ min: -100000n, max: 100000n }),
         fc.bigInt({ min: -1000n, max: 1000n }).filter((d) => d !== 0n),
@@ -279,8 +279,8 @@ test("dangerDivide - throws on a negative or non-integer scale", () => {
 
 test.each(strategies)(
   "dangerDivide - %s rounds once at any target scale",
-  (_name, op, expected) => {
-    fc.assert(
+  async (_name, op, expected) => {
+    await fc.assert(
       fc.property(
         fc.bigInt({ min: -100000n, max: 100000n }),
         fc.bigInt({ min: -1000n, max: 1000n }).filter((d) => d !== 0n),

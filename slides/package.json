@@ -10,7 +10,8 @@
     "export": "slidev export"
   },
   "devDependencies": {
-    "@slidev/cli": "53.0.0",
+    "@slidev/addon-comark": "53.5.2",
+    "@slidev/cli": "53.5.2",
     "@slidev/theme-default": "0.25.0",
     "markdown-it": "^14.3.3"
   }
