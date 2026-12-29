@@ -14,6 +14,11 @@ If you need to multiply by a fractional multiplier, don't use floats — use a
 function converts the result to the safest scale (the sum of the operand
 scales), and does not round or lose precision.
 
+The multiplier's scale is always decimal. In a
+[non-decimal currency](/guides/non-decimal-currencies), the scale of the result
+only grows as much as needed to stay exact, and `multiply` throws if the product
+has no finite representation in the currency's base.
+
 ## Parameters
 
 | Name           | Type                     | Description                                               | Required |

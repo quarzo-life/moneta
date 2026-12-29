@@ -75,9 +75,26 @@ subdivisions.
 [Scale](/core-concepts/scale) transformations
 ([`rescaleExact`](/api/conversions/rescale-exact),
 [`dangerTransformScale`](/api/conversions/danger-transform-scale),
-[`normalizeScale`](/api/conversions/normalize-scale)) use the currency's `base` internally
-to compute the conversion factor — for an array base, Moneta multiplies its
-elements together (`20 * 12 = 240`) to get a single radix. You don't need to do
-anything differently when mixing non-decimal `Money` objects into `add`,
-`subtract`, or the comparison functions; they normalize scales exactly the same
-way as decimal currencies.
+[`normalizeScale`](/api/conversions/normalize-scale)) use the currency's `base`
+internally to compute the conversion factor — for an array base, Moneta
+multiplies its elements together (`20 * 12 = 240`) to get a single radix. You
+don't need to do anything differently when mixing non-decimal `Money` objects
+into `add`, `subtract`, or the comparison functions; they normalize scales
+exactly the same way as decimal currencies.
+
+## Fractional multipliers and rates are decimal
+
+The scale of a multiplier, divisor or exchange rate is always decimal:
+`{ amount: 5n, scale: 1 }` means 0.5 in every currency.
+
+```ts
+import { MGA, money, multiply } from "jsr:@quarzo-life/moneta";
+
+const half = { amount: 5n, scale: 1 };
+
+multiply(money({ amount: 50n, currency: MGA }), half); // amount 25n: 5 ariary
+multiply(money({ amount: 1n, currency: MGA }), half); // throws: half an iraimbilanja isn't exact in base 5
+```
+
+To round instead of throwing, divide with
+[`dangerDivide`](/api/mutations/danger-divide).

@@ -40,7 +40,8 @@ export type DivideOperation = (
 ) => bigint;
 
 /**
- * Scale Amount
+ * Scaled amount: the scalar `amount / 10 ** scale`. The scale is always
+ * decimal, whatever the base of the currency it is applied to.
  */
 export type ScaledAmount = {
   /** Amount */

@@ -104,3 +104,26 @@ test("convert - currency mismatch", () => {
     })
   ).toThrow("[Money] Objects must have the same currency.");
 });
+
+describe("convert - non-decimal currencies", () => {
+  const MRU = { code: "MRU", base: 5, exponent: 1 };
+
+  test("reads the rate's scale as decimal", () => {
+    const m = money({ amount: 500n, currency: MGA }); // 100 ariary
+    const fx = { from: MGA, to: MRU, rate: { amount: 5n, scale: 1 } };
+
+    expect(toSnapshot(convert(m, fx))).toEqual({
+      amount: 250n,
+      scale: 1,
+      currency: MRU,
+    });
+  });
+
+  test("rounds once to the target exponent", () => {
+    const m = money({ amount: 3n, currency: MGA });
+    const fx = { from: MGA, to: MRU, rate: { amount: 5n, scale: 1 } };
+
+    expect(convert(m, fx).amount).toBe(2n); // 1.5
+    expect(convert(m, fx, down).amount).toBe(1n);
+  });
+});

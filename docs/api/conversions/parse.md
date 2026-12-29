@@ -17,9 +17,18 @@ and frozen like any other `Money` object.
 
 ## Parameters
 
-| Name   | Type     | Description                                   | Required |
-| ------ | -------- | --------------------------------------------- | -------- |
-| `text` | `string` | A Money object previously serialized to JSON. | Yes      |
+| Name                 | Type                  | Description                                                                   | Required |
+| -------------------- | --------------------- | ----------------------------------------------------------------------------- | -------- |
+| `text`               | `string`              | A Money object previously serialized to JSON.                                 | Yes      |
+| `options.currencies` | `readonly Currency[]` | Custom currencies to resolve codes with. They take precedence over built-ins. | No       |
+
+A missing `scale` defaults to the currency exponent, like in `money()`.
+
+## Throws
+
+- If `amount` is missing or isn't an integer.
+- If `currency` is missing, or is neither a built-in code nor one of
+  `options.currencies`.
 
 ## Code examples
 
@@ -36,4 +45,20 @@ const restored = parse(json);
 
 restored.amount; // 500n
 restored.currency.code; // "EUR"
+```
+
+### Parse a custom currency
+
+`toJSON()` only stores the currency code, so give custom currencies back to
+`parse`:
+
+```ts
+import { money, parse } from "jsr:@quarzo-life/moneta";
+import type { Currency } from "jsr:@quarzo-life/moneta";
+
+const BTC: Currency = { code: "BTC", base: 10, exponent: 8 };
+
+const json = JSON.stringify(money({ amount: 100_000_000n, currency: BTC }));
+
+parse(json, { currencies: [BTC] }); // 1 BTC
 ```

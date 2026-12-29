@@ -30,7 +30,7 @@ export type Money = Readonly<{
   /**
    * JSON-serializable representation of the Money object.
    * Called implicitly by `JSON.stringify(money)`.
-   * Use `money(parse(jsonString))` to deserialize.
+   * Use `parse(jsonString)` to deserialize.
    */
   toJSON: () => SerializedMoney;
 }>;

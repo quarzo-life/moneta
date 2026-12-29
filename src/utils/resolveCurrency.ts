@@ -14,9 +14,11 @@ export const resolveCurrency = (
     return currency;
   }
 
-  const found = CURRENCIES[currency];
+  // `hasOwn`: codes can come from untrusted JSON ("toString" is not a currency).
+  assert(
+    Object.hasOwn(CURRENCIES, currency),
+    `Unknown currency code: ${currency}`,
+  );
 
-  assert(!!found, `Unknown currency code: ${currency}`);
-
-  return found;
+  return CURRENCIES[currency];
 };

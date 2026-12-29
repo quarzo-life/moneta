@@ -8,7 +8,7 @@ import { assert } from "helpers/assert.ts";
 import { areBasesCompatible } from "utils/areBasesCompatible.ts";
 import { resolveRate } from "utils/resolveRate.ts";
 import { halfUp } from "divide/halfUp.ts";
-import { dangerTransformScale } from "api/conversions/dangerTransformScale.ts";
+import { dangerDivide } from "api/mutations/dangerDivide.ts";
 
 const isSameCurrency = (left: Currency, right: Currency): boolean => {
   return (
@@ -66,11 +66,16 @@ export const convert = (
 
   const { amount: rateAmount, scale: rateScale } = resolveRate(rate);
 
-  const result = money({
-    amount: moneyObject.amount * rateAmount,
-    currency: to,
-    scale: moneyObject.scale + rateScale,
-  });
-
-  return dangerTransformScale(result, to.exponent, divide);
+  // The rate's scale is decimal whereas a Money scale counts steps in the
+  // currency base, so the rate is applied as a fraction and rounded once.
+  return dangerDivide(
+    money({
+      amount: moneyObject.amount * rateAmount,
+      currency: to,
+      scale: moneyObject.scale,
+    }),
+    10n ** BigInt(rateScale),
+    divide,
+    to.exponent,
+  );
 };

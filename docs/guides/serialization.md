@@ -40,6 +40,9 @@ restored.amount; // 500n
 restored.currency.code; // "EUR"
 ```
 
+Only the currency code is stored: for a custom currency, pass it back with
+`parse(json, { currencies: [BTC] })`.
+
 This is the pattern to use for a database column (store the JSON string), an
 HTTP payload, a message queue, or `localStorage`.
 
