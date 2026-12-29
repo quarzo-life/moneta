@@ -15,10 +15,10 @@ function returns as many units as necessary.
 
 ## Parameters
 
-| Name           | Type                                       | Description                                        | Required |
-| -------------- | ------------------------------------------ | -------------------------------------------------- | -------- |
-| `monetaObject` | `Money`                                    | The Money object to format.                        | Yes      |
-| `transformer`  | `Transformer<bigint[], readonly bigint[]>` | An optional function to transform the units array. | No       |
+| Name           | Type                                      | Description                                                                           | Required |
+| -------------- | ----------------------------------------- | ------------------------------------------------------------------------------------- | -------- |
+| `monetaObject` | `Money`                                   | The Money object to format.                                                           | Yes      |
+| `transformer`  | `Transformer<TOutput, readonly bigint[]>` | An optional function to transform the units array; `toUnits` then returns its result. | No       |
 
 ## Code examples
 

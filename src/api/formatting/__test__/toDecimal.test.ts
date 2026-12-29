@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { USD } from "currencies/index.ts";
-import { money, toDecimal } from "mod";
+import { money, multiply, toDecimal } from "mod";
 
 describe("toDecimal", () => {
   test("formats a decimal currency", () => {
@@ -14,6 +14,16 @@ describe("toDecimal", () => {
 
     expect(toDecimal(d, ({ value, currency }) => `${currency.code} ${value}`))
       .toBe("USD 10.50");
+  });
+
+  test("stays exact beyond the precision of a number (scale > 22)", () => {
+    const eth = { code: "ETH", base: 10, exponent: 18 };
+    const d = multiply(
+      money({ amount: 1234567890123456789n, currency: eth }),
+      { amount: 100001n, scale: 5 },
+    );
+
+    expect(toDecimal(d)).toBe("1.23458023580235802356789");
   });
 
   test("throws for a multi-based, non-decimal currency", () => {

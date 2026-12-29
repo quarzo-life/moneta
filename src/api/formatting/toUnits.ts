@@ -1,5 +1,5 @@
 import type { Money } from "money/index.ts";
-import { getDivisors, isArray } from "utils/index.ts";
+import { getDivisors, getScaleFactor, isArray } from "utils/index.ts";
 import { Transformer } from "types/types.ts";
 
 /**
@@ -10,40 +10,40 @@ import { Transformer } from "types/types.ts";
  *
  * @param monetaObject The Money object to format.
  * @param transformer An optional transformer function.
- * @returns
+ * @returns The units, or the transformer's return value.
  * @example // Format an object in units
 
- * import { Money, toUnits, USD } from "jsr:@quarzo-life/moneta"
+ * import { money, toUnits, USD } from "jsr:@quarzo-life/moneta"
 
 const first = money({ amount: 1050, currency: USD });
 const second = money({ amount: 10545, currency: USD, scale: 3 });
 
-toUnits(first); // [10, 50]
-toUnits(second); // [10, 545]
+toUnits(first); // [10n, 50n]
+toUnits(second); // [10n, 545n]
 
 * @example // Format a non-decimal object
 
- * import { Money, toUnits } from "jsr:@quarzo-life/moneta"
+ * import { money, toUnits } from "jsr:@quarzo-life/moneta"
 
 const GRD = { code: 'GRD', base: 6, exponent: 1 };
 const d = money({ amount: 9, currency: GRD });
 
-toUnits(d); // [1, 3]
+toUnits(d); // [1n, 3n]
 
 * @example // Format an object with multiple subdivisions
 
- * import { Money, toUnits } from "jsr:@quarzo-life/moneta"
+ * import { money, toUnits } from "jsr:@quarzo-life/moneta"
 
 const GBP = { code: 'GBP', base: [20, 12], exponent: 1 };
 const d = money({ amount: 267n, currency: GBP });
 
-toUnits(d); // [1, 2, 3]
+toUnits(d); // [1n, 2n, 3n]
 
 * @example // Use a custom transformer
 
 // If you need to further transform the value before returning it, you can pass a custom function.
 
- * import { Money, toUnits } from "jsr:@quarzo-life/moneta"
+ * import { money, toUnits } from "jsr:@quarzo-life/moneta"
 
 const GBP = { code: 'GBP', base: [20, 12], exponent: 1 };
 const d = money({ amount: 267n, currency: GBP });
@@ -52,37 +52,45 @@ const labels = ['pounds', 'shillings', 'pence'];
 
 toUnits(d, ({ value }) =>
   value
-    .filter((amount) => amount > 0)
+    .filter((amount) => amount > 0n)
     .map((amount, index) => `${amount} ${labels[index]}`)
     .join(', ')
 );
 
  */
-export const toUnits = (
+export function toUnits(monetaObject: Money): readonly bigint[];
+/** Get the amount in units, passed through `transformer`. */
+export function toUnits<TOutput>(
   monetaObject: Money,
-  transformer?: Transformer<bigint[], readonly bigint[]>,
-): readonly bigint[] => {
+  transformer: Transformer<TOutput, readonly bigint[]>,
+): TOutput;
+/** Get the amount in units, passed through `transformer` when there is one. */
+export function toUnits<TOutput>(
+  monetaObject: Money,
+  transformer?: Transformer<TOutput, readonly bigint[]>,
+): TOutput | readonly bigint[];
+export function toUnits<TOutput>(
+  monetaObject: Money,
+  transformer?: Transformer<TOutput, readonly bigint[]>,
+): TOutput | readonly bigint[] {
   const { amount, currency, scale } = monetaObject;
-
   const bases = isArray(currency.base) ? currency.base : [currency.base];
-
-  const divisors = getDivisors(bases.map((base) => base ** scale));
-
+  // Powers are computed as bigint: `base ** scale` on numbers is inexact past
+  // 2^53 (from scale 23 in base 10).
+  const divisors = getDivisors(bases).map((divisor) =>
+    getScaleFactor(divisor, scale)
+  );
   const value = divisors.reduce<readonly bigint[]>(
     (amounts, divisor, index) => {
       const amountLeft = amounts[index];
 
-      const quotient = amountLeft / BigInt(divisor);
-      const remainder = amountLeft % BigInt(divisor);
+      const quotient = amountLeft / divisor;
+      const remainder = amountLeft % divisor;
 
       return [...amounts.filter((_, i) => i !== index), quotient, remainder];
     },
     [amount],
   );
 
-  if (!transformer) {
-    return value;
-  }
-
-  return transformer({ value, currency });
-};
+  return transformer ? transformer({ value, currency }) : value;
+}

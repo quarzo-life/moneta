@@ -1,4 +1,5 @@
 import { computeBase } from "utils/computeBase.ts";
+import { getScaleFactor } from "utils/getScaleFactor.ts";
 import type { Money } from "money/index.ts";
 
 /**
@@ -9,5 +10,5 @@ import type { Money } from "money/index.ts";
 export const hasSubUnits = (monetaObject: Money): boolean => {
   const { amount, currency, scale } = monetaObject;
   const base = computeBase(currency.base);
-  return amount % BigInt(base ** scale) !== 0n;
+  return amount % getScaleFactor(base, scale) !== 0n;
 };

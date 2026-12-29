@@ -31,6 +31,17 @@ describe("hasSubUnits - decimal currencies", () => {
       expect(hasSubUnits(d)).toEqual(false);
     },
   );
+
+  test("stays exact beyond the precision of a number (scale > 22)", () => {
+    const amount = 5n * 10n ** 23n;
+
+    expect(hasSubUnits(money({ amount, currency: USD, scale: 23 })))
+      .toEqual(false);
+    expect(
+      hasSubUnits(money({ amount: amount + 1n, currency: USD, scale: 23 })),
+    )
+      .toEqual(true);
+  });
 });
 
 describe("hasSubUnits - non-decimal currencies", () => {

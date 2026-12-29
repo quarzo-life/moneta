@@ -5,4 +5,4 @@ export * from "fxRate/index.ts";
 export * from "types/types.ts";
 export * from "utils/index.ts";
 export * from "divide/index.ts";
-export * from "helpers/JSONbigint.ts";
+export * from "helpers/index.ts";

@@ -5,6 +5,7 @@
 import {
   add,
   allocate,
+  assert,
   convert,
   dangerDivide,
   dangerTransformScale,
@@ -15,7 +16,9 @@ import {
   haveSameAmount,
   haveSameCurrency,
   JPY,
+  maxBigIntArray,
   maximum,
+  minBigIntArray,
   minimum,
   type Money,
   money,
@@ -403,6 +406,16 @@ const example28 = () => {
   console.log(fx.context);
 };
 
+const example29 = () => {
+  console.log("Bigint helpers");
+
+  const amounts = [150n, 50n, 300n];
+  assert(amounts.length > 0, "At least one amount is required.");
+
+  console.log(maxBigIntArray(amounts)); // 300n
+  console.log(minBigIntArray(amounts)); // 50n
+};
+
 // Run all examples
 example1();
 example2();
@@ -432,3 +445,4 @@ example25();
 example26();
 example27();
 example28();
+example29();
