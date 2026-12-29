@@ -161,6 +161,7 @@ export default defineConfig({
               text: "Comparisons",
               collapsed: true,
               items: [
+                { text: "compare", link: "/api/comparisons/compare" },
                 { text: "equal", link: "/api/comparisons/equal" },
                 { text: "greaterThan", link: "/api/comparisons/greater-than" },
                 {
@@ -172,6 +173,9 @@ export default defineConfig({
                   text: "lessThanOrEqual",
                   link: "/api/comparisons/less-than-or-equal",
                 },
+                { text: "isZero", link: "/api/comparisons/is-zero" },
+                { text: "isPositive", link: "/api/comparisons/is-positive" },
+                { text: "isNegative", link: "/api/comparisons/is-negative" },
                 { text: "maximum", link: "/api/comparisons/maximum" },
                 { text: "minimum", link: "/api/comparisons/minimum" },
                 {

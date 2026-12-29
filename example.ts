@@ -6,6 +6,7 @@ import {
   add,
   allocate,
   assert,
+  compare,
   convert,
   dangerDivide,
   dangerTransformScale,
@@ -15,6 +16,9 @@ import {
   halfEven,
   haveSameAmount,
   haveSameCurrency,
+  isNegative,
+  isPositive,
+  isZero,
   JPY,
   maxBigIntArray,
   maximum,
@@ -416,6 +420,18 @@ const example29 = () => {
   console.log(minBigIntArray(amounts)); // 50n
 };
 
+const example30 = () => {
+  console.log("Compare, sort and check the sign");
+  const prices = [800n, -500n, 0n].map((amount) =>
+    money({ amount, currency: USD })
+  );
+
+  console.log(prices.sort(compare).map((m) => toDecimal(m))); // ["-5.00", "0.00", "8.00"]
+  console.log(prices.map(isNegative)); // [true, false, false]
+  console.log(prices.map(isZero)); // [false, true, false]
+  console.log(prices.map(isPositive)); // [false, false, true]
+};
+
 // Run all examples
 example1();
 example2();
@@ -446,3 +462,4 @@ example26();
 example27();
 example28();
 example29();
+example30();

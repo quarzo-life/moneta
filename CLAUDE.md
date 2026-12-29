@@ -100,9 +100,10 @@ validation lives in `utils/resolveRate.ts` and is shared by both.
 Functions are pure and grouped by intent — `mutations/` (add, subtract,
 multiply, allocate, divideExact, dangerDivide), `conversions/` (convert,
 rescaleExact, dangerTransformScale, normalizeScale, parse, dangerRound),
-`formatting/` (toDecimal, toSnapshot, toUnits), `comparisons/` (equal,
-greaterThan…, haveSameCurrency, maximum/minimum). Everything is re-exported
-through `src/api/index.ts` and then `mod.ts`.
+`formatting/` (toDecimal, toSnapshot, toUnits), `comparisons/` (compare, equal,
+isZero, isPositive, isNegative, greaterThan…, haveSameCurrency,
+maximum/minimum). Everything is re-exported through `src/api/index.ts` and then
+`mod.ts`.
 
 Cross-cutting patterns to preserve when adding API:
 
